@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#191022">
+  <meta name="description" content="月见塔罗 · 免费抽取 78 张经典韦特塔罗牌。选择恋人之镜、暧昧进展、单身桃花等恋爱牌阵，或时间之流等日常牌阵。">
+  <title>月见塔罗 · 恋爱与日常占卜</title>
+  <link rel="icon" href="assets/moon.png">
+  <link rel="preload" href="assets/dusk.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="icons.js"></script>
+  <script defer src="deck.js"></script>
+  <script defer src="love.js"></script>
+  <script defer src="spreads.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="sky"></div>
+  <div id="table">
+    <header>
+      <div class="brand"><img alt="" src="assets/moon.png">月见塔罗</div>
+      <nav>
+        <button id="switch" title="切换牌阵" aria-label="切换牌阵"><i data-icon="LayoutGrid"></i><span>切换牌阵</span></button>
+        <button id="history" title="抽牌记录" aria-label="抽牌记录"><i data-icon="History"></i><span>抽牌记录</span></button>
+        <span class="divider"></span>
+        <button id="sound"></button>
+        <button id="prefs" title="抽牌设置" aria-label="抽牌设置"><i data-icon="Settings"></i></button>
+      </nav>
+    </header>
+    <main>
+      <div class="heading">
+        <img class="phases" alt="" src="assets/phases.webp">
+        <h1 id="title"></h1>
+        <p id="question"></p>
+      </div>
+      <div id="slots" role="group" aria-label="牌位"></div>
+      <div class="progress" role="status"><span id="progress"></span></div>
+      <section id="cards" aria-label="抽牌区">
+        <div id="fan" role="group" aria-label="可选的牌"></div>
+        <div id="actions"></div>
+      </section>
+      <section id="reading" aria-label="本次解读" hidden></section>
+    </main>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="sheet">
+      <div class="sheet-head">
+        <button id="back" class="icon-button" title="返回" aria-label="返回" hidden><i data-icon="ChevronLeft"></i></button>
+        <h2 id="dialog-title"></h2>
+        <button id="close" class="icon-button" title="关闭" aria-label="关闭"><i data-icon="X"></i></button>
+      </div>
+      <div id="content"></div>
+    </div>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <noscript>请开启 JavaScript 后再抽牌。</noscript>
+</body>
+</html>
